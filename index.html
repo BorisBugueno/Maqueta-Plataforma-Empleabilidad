@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plataforma Dominga — Empleabilidad y Proveedores</title>
+<meta name="description" content="Maqueta funcional del Sistema Integrado de Empleabilidad y Proveedores del proyecto Dominga.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* Estructura — pizarra / tinta */
+    --ink:      #15202B;
+    --ink-700:  #24333F;
+    --ink-600:  #35485A;
+    /* Cobre — acento minero */
+    --copper:   #B65C2E;
+    --copper-600:#9E4E26;
+    --copper-50:#F6E8DE;
+    /* Mar — ESG / ambiental */
+    --sea:      #0F6E63;
+    --sea-700:  #0A544B;
+    --sea-50:   #E0F1EE;
+    /* Territorio — arena / piedra */
+    --sand:     #F2EDE4;
+    --paper:    #FFFFFF;
+    --stone-100:#E4DFD5;
+    --stone-200:#CDC7BA;
+    --stone-400:#9A9384;
+    --stone-600:#6A6559;
+    --stone-800:#3D3A33;
+    /* Estados */
+    --ok:       #2E7D46;
+    --ok-50:    #E5F1E8;
+    --warn:     #B37A12;
+    --warn-50:  #F8EFD8;
+    --danger:   #B23636;
+    --danger-50:#F8E7E5;
+    --blue:     #1E5C99;
+    --blue-50:  #E4EFF9;
+
+    --shadow: 0 1px 2px rgba(21,32,43,0.04), 0 4px 16px rgba(21,32,43,0.05);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    background: var(--sand);
+    color: var(--ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: 'IBM Plex Mono', monospace; font-feature-settings: "tnum"; }
+  .display { font-family: 'Space Grotesk', sans-serif; }
+
+  /* ============ LAYOUT ============ */
+  .app { display: flex; min-height: 100vh; }
+
+  /* ---- SIDEBAR ---- */
+  .sidebar {
+    width: 236px;
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    flex-shrink: 0;
+  }
+  .brand {
+    padding: 20px 20px 16px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .brand-mark {
+    width: 34px; height: 34px; flex-shrink: 0;
+    position: relative;
+  }
+  .brand-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.4px; line-height: 1; }
+  .brand-sub  { font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.3px; margin-top: 3px; }
+
+  .nav-group-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: rgba(255,255,255,0.38);
+    padding: 18px 20px 7px;
+    font-weight: 600;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 20px;
+    color: rgba(255,255,255,0.72);
+    font-size: 13px;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: background 0.14s, color 0.14s;
+    position: relative;
+  }
+  .nav-item i { font-size: 18px; width: 18px; text-align: center; }
+  .nav-item:hover { background: rgba(255,255,255,0.05); color: #fff; }
+  .nav-item.active {
+    background: rgba(182,92,46,0.16);
+    color: #fff;
+    border-left-color: var(--copper);
+    font-weight: 500;
+  }
+  .nav-item.active i { color: var(--copper); }
+  .nav-count {
+    margin-left: auto;
+    background: var(--copper);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .sidebar-foot {
+    margin-top: auto;
+    padding: 14px 20px 18px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sb-avatar {
+    width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+    background: var(--copper); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12px;
+  }
+  .sb-user { font-size: 12px; font-weight: 500; line-height: 1.3; }
+  .sb-role { font-size: 10px; color: rgba(255,255,255,0.5); }
+
+  /* ---- MAIN ---- */
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .topbar {
+    height: 58px; background: var(--paper);
+    border-bottom: 1px solid var(--stone-100);
+    display: flex; align-items: center; gap: 16px;
+    padding: 0 28px; position: sticky; top: 0; z-index: 50;
+  }
+  .topbar .ctx { font-size: 12px; color: var(--stone-600); display: flex; align-items: center; gap: 7px; }
+  .topbar .ctx .pill { background: var(--sea-50); color: var(--sea-700); padding: 2px 9px; border-radius: 20px; font-weight: 600; font-size: 11px; }
+  .topbar .spacer { flex: 1; }
+  .searchbox {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--sand); border: 1px solid var(--stone-100);
+    border-radius: 8px; padding: 6px 12px; width: 240px; color: var(--stone-600); font-size: 12px;
+  }
+  .searchbox i { font-size: 15px; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 8px;
+    border: 1px solid var(--stone-100); background: var(--paper);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--stone-600); cursor: pointer; position: relative;
+  }
+  .icon-btn:hover { background: var(--sand); }
+  .icon-btn .dot { position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--copper); border: 1.5px solid var(--paper); }
+
+  .content { padding: 28px; max-width: 1180px; width: 100%; }
+
+  /* ---- SCREENS ---- */
+  .screen { display: none; }
+  .screen.active { display: block; animation: fade 0.25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .page-head { margin-bottom: 22px; }
+  .eyebrow {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.13em;
+    color: var(--copper); font-weight: 600; margin-bottom: 6px;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .page-title { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.6px; line-height: 1.1; }
+  .page-sub { font-size: 13px; color: var(--stone-600); margin-top: 7px; max-width: 640px; line-height: 1.5; }
+  .head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+
+  /* ---- CARDS ---- */
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--stone-100);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 16px; }
+  .card-head {
+    display: flex; align-items: center; gap: 9px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+    text-transform: uppercase; color: var(--stone-800);
+    padding-bottom: 14px; margin-bottom: 16px;
+    border-bottom: 1px solid var(--stone-100);
+  }
+  .card-head i { color: var(--copper); font-size: 17px; }
+  .card-head .right { margin-left: auto; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+  .col-span-2 { grid-column: span 2; }
+
+  /* ---- KPI STAT ---- */
+  .kpi { background: var(--paper); border: 1px solid var(--stone-100); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
+  .kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .kpi-ico { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .kpi-ico.copper { background: var(--copper-50); color: var(--copper); }
+  .kpi-ico.sea { background: var(--sea-50); color: var(--sea); }
+  .kpi-ico.blue { background: var(--blue-50); color: var(--blue); }
+  .kpi-ico.ok { background: var(--ok-50); color: var(--ok); }
+  .kpi-trend { font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 2px; }
+  .kpi-trend.up { color: var(--ok); }
+  .kpi-trend.down { color: var(--danger); }
+  .kpi-val { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -1px; line-height: 1; }
+  .kpi-val small { font-size: 15px; color: var(--stone-400); font-weight: 500; }
+  .kpi-label { font-size: 12px; color: var(--stone-600); margin-top: 6px; }
+
+  /* ---- BADGES ---- */
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .b-ok { background: var(--ok-50); color: var(--ok); }
+  .b-warn { background: var(--warn-50); color: var(--warn); }
+  .b-danger { background: var(--danger-50); color: var(--danger); }
+  .b-sea { background: var(--sea-50); color: var(--sea-700); }
+  .b-copper { background: var(--copper-50); color: var(--copper-600); }
+  .b-blue { background: var(--blue-50); color: var(--blue); }
+  .b-stone { background: var(--sand); color: var(--stone-600); border: 1px solid var(--stone-100); }
+
+  /* maturity pills A-E */
+  .mat { width: 26px; height: 26px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; color: #fff; }
+  .mat-A { background: #1F7A46; }
+  .mat-B { background: var(--sea); }
+  .mat-C { background: var(--warn); }
+  .mat-D { background: var(--copper); }
+  .mat-E { background: var(--danger); }
+
+  /* ring badge (anillo) */
+  .ring-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: var(--stone-600); }
+  .ring-tag::before { content:''; width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .ring-1::before { background: var(--copper); }
+  .ring-2::before { background: var(--sea); }
+  .ring-3::before { background: var(--blue); }
+  .ring-4::before { background: var(--stone-400); }
+
+  /* ---- TABLES ---- */
+  .tbl-wrap { overflow-x: auto; margin: 0 -22px -20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    text-align: left; font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--stone-600); padding: 10px 14px; background: var(--sand);
+    border-bottom: 1px solid var(--stone-100); border-top: 1px solid var(--stone-100);
+  }
+  thead th:first-child { padding-left: 22px; }
+  thead th:last-child { padding-right: 22px; }
+  tbody td { padding: 13px 14px; border-bottom: 1px solid var(--stone-100); vertical-align: middle; }
+  tbody td:first-child { padding-left: 22px; }
+  tbody td:last-child { padding-right: 22px; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr { transition: background 0.12s; }
+  tbody tr:hover { background: var(--sand); }
+  .t-name { font-weight: 600; }
+  .t-meta { font-size: 11px; color: var(--stone-600); }
+
+  /* ---- PROGRESS ---- */
+  .bar { height: 7px; background: var(--stone-100); border-radius: 4px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; border-radius: 4px; background: var(--copper); transition: width 0.8s cubic-bezier(.2,.7,.3,1); }
+  .bar > span.sea { background: var(--sea); }
+  .bar > span.ok  { background: var(--ok); }
+  .bar > span.warn{ background: var(--warn); }
+
+  /* ---- BUTTONS ---- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 16px; border-radius: 9px; font-size: 13px; font-weight: 600;
+    cursor: pointer; border: 1px solid transparent; transition: all 0.14s;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn i { font-size: 16px; }
+  .btn-primary { background: var(--copper); color: #fff; }
+  .btn-primary:hover { background: var(--copper-600); }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark:hover { background: var(--ink-700); }
+  .btn-ghost { background: var(--paper); color: var(--ink); border-color: var(--stone-200); }
+  .btn-ghost:hover { background: var(--sand); }
+  .btn-sm { padding: 6px 12px; font-size: 12px; }
+  .btn:disabled { opacity: 0.55; cursor: default; }
+  .btn-row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+
+  /* ---- ALERT ---- */
+  .alert { border-radius: 10px; padding: 12px 15px; font-size: 13px; display: flex; gap: 11px; align-items: flex-start; line-height: 1.45; }
+  .alert i { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .alert-info { background: var(--blue-50); color: #14416e; border: 1px solid #bcd8f0; }
+  .alert-warn { background: var(--warn-50); color: #6d4a08; border: 1px solid #ecd9a8; }
+  .alert-ok   { background: var(--ok-50); color: #1c5230; border: 1px solid #bfe0c9; }
+
+  /* ---- GATE (puerta de control) ---- */
+  .gate {
+    border: 1.5px dashed var(--stone-200); border-radius: 12px; padding: 18px;
+    background: var(--sand); transition: all 0.3s;
+  }
+  .gate.locked { border-color: #e0b6b6; background: var(--danger-50); }
+  .gate.open   { border-color: #bfe0c9; background: var(--ok-50); border-style: solid; }
+  .gate-status { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+  .gate.locked .gate-status { color: var(--danger); }
+  .gate.open .gate-status { color: var(--ok); }
+  .gate-lock-ico { font-size: 22px; }
+
+  /* checklist */
+  .chk { display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 13px; border-bottom: 1px solid var(--stone-100); }
+  .chk:last-child { border-bottom: none; }
+  .chk .box { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--stone-200); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-size: 13px; transition: all 0.2s; cursor: pointer; }
+  .chk.done .box { background: var(--ok); border-color: var(--ok); }
+  .chk.done .txt { color: var(--stone-600); }
+  .chk .txt { flex: 1; }
+  .chk .val { font-family:'IBM Plex Mono',monospace; font-size: 12px; color: var(--stone-600); }
+
+  /* ---- FORMS ---- */
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 4px; }
+  .field label { font-size: 12px; font-weight: 500; color: var(--stone-600); }
+  .field input, .field select, .field textarea {
+    border: 1px solid var(--stone-200); border-radius: 9px; padding: 9px 12px;
+    font-size: 13px; font-family: 'Inter', sans-serif; background: var(--paper);
+    color: var(--ink); outline: none; transition: border-color 0.14s, box-shadow 0.14s; width: 100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--copper); box-shadow: 0 0 0 3px rgba(182,92,46,0.12);
+  }
+  .field textarea { resize: vertical; min-height: 74px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .full { grid-column: 1 / -1; }
+
+  /* section label */
+  .sec-label { font-family:'Space Grotesk',sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--stone-600); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+
+  /* ============ ANILLOS (signature) ============ */
+  .rings-wrap { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+  .rings-svg { flex-shrink: 0; }
+  .rings-svg circle.track { fill: none; stroke: var(--stone-100); }
+  .rings-svg circle.prog  { fill: none; stroke-linecap: round; transform: rotate(-90deg); transform-origin: center; transition: stroke-dashoffset 1.1s cubic-bezier(.3,.7,.3,1); }
+  .rings-legend { flex: 1; min-width: 260px; }
+  .rl-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--stone-100); }
+  .rl-item:last-child { border-bottom: none; }
+  .rl-swatch { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .rl-name { font-size: 13px; font-weight: 600; }
+  .rl-desc { font-size: 11px; color: var(--stone-600); }
+  .rl-val { margin-left: auto; text-align: right; }
+  .rl-pct { font-family:'Space Grotesk',sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.5px; }
+  .rl-amt { font-size: 11px; color: var(--stone-600); font-family:'IBM Plex Mono',monospace; }
+
+  /* ============ LOGIN ============ */
+  #screen-login.screen { display: none; }
+  #screen-login.active { display: block; animation: none; }
+  .login-wrap { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
+  .login-hero {
+    background: linear-gradient(160deg, var(--ink) 0%, #0d1822 55%, #1a1410 100%);
+    color: #fff; padding: 56px 60px; display: flex; flex-direction: column; position: relative; overflow: hidden;
+  }
+  .login-hero .glow { position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(182,92,46,0.32), transparent 68%); bottom: -120px; right: -100px; }
+  .login-hero .rings-bg { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); opacity: 0.09; }
+  .lh-brand { display: flex; align-items: center; gap: 12px; position: relative; z-index: 2; }
+  .lh-brand .brand-name { font-size: 20px; }
+  .lh-title { font-family:'Space Grotesk',sans-serif; font-size: 40px; font-weight: 600; line-height: 1.08; letter-spacing: -1.2px; margin-top: auto; position: relative; z-index: 2; }
+  .lh-title .copper { color: var(--copper); }
+  .lh-sub { font-size: 14px; color: rgba(255,255,255,0.72); line-height: 1.6; margin-top: 18px; max-width: 440px; position: relative; z-index: 2; }
+  .lh-pillars { display: flex; gap: 22px; margin-top: 34px; position: relative; z-index: 2; }
+  .lh-pillar { flex: 1; }
+  .lh-pillar i { font-size: 20px; color: var(--copper); }
+  .lh-pillar b { display: block; font-family:'Space Grotesk',sans-serif; font-size: 13px; margin-top: 8px; }
+  .lh-pillar span { font-size: 11px; color: rgba(255,255,255,0.55); line-height: 1.4; display: block; margin-top: 3px; }
+  .lh-foot { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 40px; position: relative; z-index: 2; }
+
+  .login-panel { display: flex; align-items: center; justify-content: center; padding: 40px; background: var(--paper); }
+  .login-card { width: 380px; max-width: 100%; }
+  .login-h { font-family:'Space Grotesk',sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.5px; }
+  .login-d { font-size: 13px; color: var(--stone-600); margin: 6px 0 22px; }
+  .role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
+  .role-tab { padding: 12px 10px; border: 1px solid var(--stone-200); border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 500; color: var(--stone-600); transition: all 0.14s; display: flex; align-items: center; gap: 9px; }
+  .role-tab i { font-size: 18px; }
+  .role-tab:hover { border-color: var(--copper); }
+  .role-tab.active { border-color: var(--copper); background: var(--copper-50); color: var(--copper-600); font-weight: 600; }
+  .quick { border-top: 1px solid var(--stone-100); margin-top: 22px; padding-top: 16px; }
+  .quick p { font-size: 11px; color: var(--stone-600); margin-bottom: 9px; font-weight: 500; }
+  .quick-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .hint { font-size: 11px; color: var(--stone-400); margin-top: 8px; line-height: 1.5; }
+
+  /* ---- responsive ---- */
+  @media (max-width: 940px) {
+    .login-wrap { grid-template-columns: 1fr; }
+    .login-hero { display: none; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .col-span-2 { grid-column: auto; }
+  }
+  @media (max-width: 720px) {
+    .sidebar { position: fixed; left: -240px; z-index: 200; transition: left 0.25s; }
+    .sidebar.open { left: 0; box-shadow: 0 0 40px rgba(0,0,0,0.3); }
+    .menu-toggle { display: flex !important; }
+    .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    .searchbox { display: none; }
+    .content { padding: 18px; }
+  }
+  .menu-toggle { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  :focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="screen-login" class="screen active">
+  <div class="login-wrap">
+    <div class="login-hero">
+      <div class="glow"></div>
+      <svg class="rings-bg" width="360" height="360" viewBox="0 0 360 360" aria-hidden="true">
+        <circle cx="180" cy="180" r="40"  fill="none" stroke="#fff" stroke-width="2"/>
+        <circle cx="180" cy="180" r="80"  fill="none" stroke="#fff" stroke-width="2"/>
+        <circle cx="180" cy="180" r="120" fill="none" stroke="#fff" stroke-width="2"/>
+        <circle cx="180" cy="180" r="160" fill="none" stroke="#fff" stroke-width="2"/>
+      </svg>
+      <div class="lh-brand">
+        <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+          <circle cx="19" cy="19" r="17" fill="none" stroke="#B65C2E" stroke-width="2"/>
+          <circle cx="19" cy="19" r="11" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+          <circle cx="19" cy="19" r="4" fill="#B65C2E"/>
+        </svg>
+        <div>
+          <div class="brand-name display">Dominga</div>
+          <div class="brand-sub">Plataforma de Valor Compartido</div>
+        </div>
+      </div>
+
+      <div class="lh-title">Digitalizar la confianza<br>del <span class="copper">territorio</span>.</div>
+      <p class="lh-sub">Sistema integrado de empleabilidad y proveedores para el proyecto Dominga. Reduce las asimetrías de información y distribuye el valor económico según proximidad geográfica y mérito técnico.</p>
+
+      <div class="lh-pillars">
+        <div class="lh-pillar"><i class="ti ti-gavel"></i><b>Licitaciones transparentes</b><span>Reglas claras y flujos auditables.</span></div>
+        <div class="lh-pillar"><i class="ti ti-users-group"></i><b>Talento local visible</b><span>Competencias detectadas a tiempo.</span></div>
+        <div class="lh-pillar"><i class="ti ti-leaf"></i><b>Gobernanza ESG</b><span>Compromisos como métricas.</span></div>
+      </div>
+      <div class="lh-foot">Provincia de Elqui · Región de Coquimbo · Maqueta funcional de demostración</div>
+    </div>
+
+    <div class="login-panel">
+      <div class="login-card">
+        <div class="login-h display">Ingresar al sistema</div>
+        <div class="login-d">Selecciona tu perfil de acceso</div>
+
+        <div class="role-tabs">
+          <div class="role-tab active" onclick="selectRole(this)"><i class="ti ti-shield-cog"></i> Administrador</div>
+          <div class="role-tab" onclick="selectRole(this)"><i class="ti ti-building-store"></i> Proveedor / MiPyme</div>
+          <div class="role-tab" onclick="selectRole(this)"><i class="ti ti-user-search"></i> Talento local</div>
+          <div class="role-tab" onclick="selectRole(this)"><i class="ti ti-building-community"></i> Entidad de fomento</div>
+        </div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label>Correo electrónico</label>
+          <input type="email" value="admin@plataformadominga.cl" placeholder="nombre@dominio.cl">
+        </div>
+        <div class="field" style="margin-bottom:18px;">
+          <label>Contraseña</label>
+          <input type="password" value="••••••••••">
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="enter('dashboard')">
+          <i class="ti ti-login-2"></i> Entrar
+        </button>
+
+        <div class="quick">
+          <p>Recorrido rápido de demostración</p>
+          <div class="quick-btns">
+            <button class="btn btn-ghost btn-sm" onclick="enter('dashboard')">Gobernanza ESG</button>
+            <button class="btn btn-ghost btn-sm" onclick="enter('proveedores')">Proveedores</button>
+            <button class="btn btn-ghost btn-sm" onclick="enter('licitaciones')">Licitaciones</button>
+            <button class="btn btn-ghost btn-sm" onclick="enter('empleabilidad')">Empleabilidad</button>
+          </div>
+          <p class="hint">Es una maqueta de demostración: los datos son ilustrativos y las acciones no se guardan en un servidor.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= APP (sidebar + main) ================= -->
+<div id="app" class="app" style="display:none;">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand" onclick="showScreen('dashboard')">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true">
+        <circle cx="17" cy="17" r="15" fill="none" stroke="#B65C2E" stroke-width="2"/>
+        <circle cx="17" cy="17" r="9.5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2"/>
+        <circle cx="17" cy="17" r="3.5" fill="#B65C2E"/>
+      </svg>
+      <div>
+        <div class="brand-name">Dominga</div>
+        <div class="brand-sub">Empleabilidad · Proveedores</div>
+      </div>
+    </div>
+
+    <div class="nav-group-label">Gestión</div>
+    <div class="nav-item" id="nav-dashboard" onclick="showScreen('dashboard')"><i class="ti ti-layout-dashboard"></i> Gobernanza ESG</div>
+    <div class="nav-item" id="nav-proveedores" onclick="showScreen('proveedores')"><i class="ti ti-building-store"></i> Proveedores</div>
+    <div class="nav-item" id="nav-licitaciones" onclick="showScreen('licitaciones')"><i class="ti ti-gavel"></i> Licitaciones <span class="nav-count">4</span></div>
+    <div class="nav-item" id="nav-empleabilidad" onclick="showScreen('empleabilidad')"><i class="ti ti-users-group"></i> Empleabilidad</div>
+
+    <div class="nav-group-label">Territorio</div>
+    <div class="nav-item" id="nav-anillos" onclick="showScreen('dashboard')"><i class="ti ti-target-arrow"></i> Anillos concéntricos</div>
+    <div class="nav-item" id="nav-fichas" onclick="showScreen('proveedores')"><i class="ti ti-license"></i> Certificaciones</div>
+
+    <div class="sidebar-foot">
+      <div class="sb-avatar" id="sb-av">AD</div>
+      <div>
+        <div class="sb-user" id="sb-name">Administración</div>
+        <div class="sb-role" id="sb-role">Equipo territorial</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <button class="icon-btn menu-toggle" onclick="toggleMenu()" aria-label="Menú"><i class="ti ti-menu-2"></i></button>
+      <div class="ctx"><i class="ti ti-map-pin"></i> La Higuera <span class="pill">Temporada 2026</span></div>
+      <div class="spacer"></div>
+      <div class="searchbox"><i class="ti ti-search"></i> Buscar proveedor, oficio…</div>
+      <button class="icon-btn" aria-label="Notificaciones"><i class="ti ti-bell"></i><span class="dot"></span></button>
+      <button class="icon-btn" onclick="showScreen('login')" aria-label="Salir"><i class="ti ti-logout"></i></button>
+    </div>
+
+    <div class="content">
+
+      <!-- ========== SCREEN: DASHBOARD ESG ========== -->
+      <div id="screen-dashboard" class="screen">
+        <div class="page-head head-row">
+          <div>
+            <div class="eyebrow">Inteligencia de datos · Valor compartido</div>
+            <div class="page-title">Gobernanza ESG</div>
+            <div class="page-sub">Motor de cumplimiento de los acuerdos de valor compartido. Los hitos de pago se validan solo cuando los indicadores de impacto local están actualizados.</div>
+          </div>
+          <button class="btn btn-dark"><i class="ti ti-file-export"></i> Exportar reporte</button>
+        </div>
+
+        <!-- KPI ROW -->
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="kpi">
+            <div class="kpi-top"><div class="kpi-ico copper"><i class="ti ti-cash"></i></div><span class="kpi-trend up"><i class="ti ti-trending-up"></i> +6,2</span></div>
+            <div class="kpi-val">63<small>%</small></div>
+            <div class="kpi-label">Gasto en proveedores locales</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><div class="kpi-ico sea"><i class="ti ti-briefcase"></i></div><span class="kpi-trend up"><i class="ti ti-trending-up"></i> +4,1</span></div>
+            <div class="kpi-val">58<small>%</small></div>
+            <div class="kpi-label">Empleabilidad local</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><div class="kpi-ico blue"><i class="ti ti-gender-female"></i></div><span class="kpi-trend up"><i class="ti ti-trending-up"></i> +1,8</span></div>
+            <div class="kpi-val">24<small>%</small></div>
+            <div class="kpi-label">Mujeres en la dotación</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><div class="kpi-ico ok"><i class="ti ti-certificate-2"></i></div><span class="kpi-trend up"><i class="ti ti-trending-up"></i> +38</span></div>
+            <div class="kpi-val mono">412</div>
+            <div class="kpi-label">Trabajadores locales certificados</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- ANILLOS — signature -->
+          <div class="card">
+            <div class="card-head"><i class="ti ti-target-arrow"></i> Distribución por anillos concéntricos <span class="badge b-copper right">Gasto local</span></div>
+            <div class="rings-wrap">
+              <svg class="rings-svg" width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
+                <!-- tracks -->
+                <circle class="track" cx="100" cy="100" r="86" stroke-width="12"/>
+                <circle class="track" cx="100" cy="100" r="66" stroke-width="12"/>
+                <circle class="track" cx="100" cy="100" r="46" stroke-width="12"/>
+                <circle class="track" cx="100" cy="100" r="26" stroke-width="12"/>
+                <!-- progress (dasharray set by JS) -->
+                <circle class="prog" id="ring1" cx="100" cy="100" r="26" stroke="#B65C2E" stroke-width="12"/>
+                <circle class="prog" id="ring2" cx="100" cy="100" r="46" stroke="#0F6E63" stroke-width="12"/>
+                <circle class="prog" id="ring3" cx="100" cy="100" r="66" stroke="#1E5C99" stroke-width="12"/>
+                <circle class="prog" id="ring4" cx="100" cy="100" r="86" stroke="#9A9384" stroke-width="12"/>
+              </svg>
+              <div class="rings-legend">
+                <div class="rl-item">
+                  <span class="rl-swatch" style="background:#B65C2E"></span>
+                  <div><div class="rl-name">Anillo 1 · La Higuera</div><div class="rl-desc">Prioridad máxima — comuna directa</div></div>
+                  <div class="rl-val"><div class="rl-pct" style="color:#B65C2E">34%</div><div class="rl-amt">$ 8.120 MM</div></div>
+                </div>
+                <div class="rl-item">
+                  <span class="rl-swatch" style="background:#0F6E63"></span>
+                  <div><div class="rl-name">Anillo 2 · Provincia de Elqui</div><div class="rl-desc">Alta prioridad regional</div></div>
+                  <div class="rl-val"><div class="rl-pct" style="color:#0F6E63">29%</div><div class="rl-amt">$ 6.930 MM</div></div>
+                </div>
+                <div class="rl-item">
+                  <span class="rl-swatch" style="background:#1E5C99"></span>
+                  <div><div class="rl-name">Anillo 3 · Región de Coquimbo</div><div class="rl-desc">Prioridad regional</div></div>
+                  <div class="rl-val"><div class="rl-pct" style="color:#1E5C99">21%</div><div class="rl-amt">$ 5.010 MM</div></div>
+                </div>
+                <div class="rl-item">
+                  <span class="rl-swatch" style="background:#9A9384"></span>
+                  <div><div class="rl-name">Anillo 4 · Nacional</div><div class="rl-desc">Complemento</div></div>
+                  <div class="rl-val"><div class="rl-pct" style="color:#9A9384">16%</div><div class="rl-amt">$ 3.820 MM</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- GATE — puerta de control -->
+          <div class="card">
+            <div class="card-head"><i class="ti ti-lock-cog"></i> Puerta de control · Validación de hitos</div>
+            <p style="font-size:12px; color:var(--stone-600); margin-bottom:14px; line-height:1.5;">
+              El contratista <strong>Servicios Mineros Tamaya SpA</strong> solicita validar el hito de pago <span class="mono">HP-2026-041</span> por <strong>1.240 UF</strong>. No podrá procesarse mientras falten indicadores de impacto local.
+            </p>
+
+            <div class="gate locked" id="gate">
+              <div class="gate-status" id="gate-status"><i class="ti ti-lock gate-lock-ico"></i> Pago bloqueado — 1 indicador pendiente</div>
+              <div style="margin-top:14px;">
+                <div class="chk done"><span class="box"><i class="ti ti-check"></i></span><span class="txt">Reporte de empleabilidad local del mes</span><span class="val">58%</span></div>
+                <div class="chk done"><span class="box"><i class="ti ti-check"></i></span><span class="txt">Registro de horas de capacitación</span><span class="val">312 h</span></div>
+                <div class="chk" id="chk-pending"><span class="box"></span><span class="txt">Actualización de gasto en proveedores locales</span><span class="val">pendiente</span></div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" id="gate-btn" onclick="updateIndicator()"><i class="ti ti-refresh"></i> Actualizar indicador pendiente</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- pago 15 días + brecha certificación -->
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="kpi">
+            <div class="kpi-top"><div class="kpi-ico ok"><i class="ti ti-clock-check"></i></div></div>
+            <div class="kpi-val">92<small>%</small></div>
+            <div class="kpi-label">Cumplimiento de pago a 15 días a proveedores locales</div>
+            <div class="bar" style="margin-top:12px;"><span class="ok" data-w="92"></span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><div class="kpi-ico copper"><i class="ti ti-shield-check"></i></div></div>
+            <div class="kpi-val">37<small>%</small></div>
+            <div class="kpi-label">Empresas que superaron la brecha inicial de estándares mineros</div>
+            <div class="bar" style="margin-top:12px;"><span data-w="37"></span></div>
+            <div class="hint">Brecha base detectada: 91,3% sin certificación relevante.</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><div class="kpi-ico sea"><i class="ti ti-users"></i></div></div>
+            <div class="kpi-val mono">9.800</div>
+            <div class="kpi-label">Dotación proyectada en pico de construcción (año 2)</div>
+            <div class="hint">Dotación total del ciclo: 30.000 personas.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== SCREEN: PROVEEDORES ========== -->
+      <div id="screen-proveedores" class="screen">
+        <div class="page-head head-row">
+          <div>
+            <div class="eyebrow">Desarrollo productivo · Cadena de suministro</div>
+            <div class="page-title">Gestión de proveedores</div>
+            <div class="page-sub">Canal obligatorio de la cadena de suministro. Precalifica técnicamente e identifica brechas en activos, gestión, seguridad (HSEC) y tecnología.</div>
+          </div>
+          <button class="btn btn-primary"><i class="ti ti-plus"></i> Registrar proveedor</button>
+        </div>
+
+        <!-- clasificación de madurez leyenda -->
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head"><i class="ti ti-stack-2"></i> Clasificación de madurez (A–E)</div>
+          <div class="grid-4" style="gap:12px;">
+            <div style="display:flex; gap:10px; align-items:flex-start;"><span class="mat mat-A">A</span><div><b style="font-size:12px;">Excelencia</b><div class="t-meta">Socio estratégico. Prioridad en licitación directa y contratos marco.</div></div></div>
+            <div style="display:flex; gap:10px; align-items:flex-start;"><span class="mat mat-B">B</span><div><b style="font-size:12px;">Competitivo</b><div class="t-meta">Confiable. Elegible para licitaciones competitivas abiertas.</div></div></div>
+            <div style="display:flex; gap:10px; align-items:flex-start;"><span class="mat mat-C">C</span><div><b style="font-size:12px;">Funcional</b><div class="t-meta">En desarrollo. Bloqueo preventivo hasta completar plan de habilitación.</div></div></div>
+            <div style="display:flex; gap:10px; align-items:flex-start;"><span class="mat mat-D">D</span><div><b style="font-size:12px;">Riesgoso</b><div class="t-meta">Bajo cumplimiento. Derivación obligatoria a programa de emprendimiento.</div></div></div>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:10px; align-items:center; padding:10px 12px; background:var(--danger-50); border-radius:9px;">
+            <span class="mat mat-E">E</span><div><b style="font-size:12px; color:var(--danger);">Inhabilitado</b> <span class="t-meta">— Crítico. No cumple mínimos: inhabilitación total para procesos de licitación.</span></div>
+          </div>
+        </div>
+
+        <!-- tabla proveedores -->
+        <div class="card">
+          <div class="card-head"><i class="ti ti-building-store"></i> Registro de proveedores
+            <span class="badge b-stone right">126 registrados</span>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>Empresa</th><th>Anillo</th><th>Rubro</th><th>Precalificación técnica</th><th>Madurez</th><th></th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="t-name">Transportes Punta Colorada Ltda.</div><div class="t-meta mono">76.812.334-5 · La Higuera</div></td>
+                  <td><span class="ring-tag ring-1">Anillo 1</span></td>
+                  <td>Transporte y logística</td>
+                  <td style="width:150px;"><div class="bar"><span data-w="88"></span></div><div class="t-meta" style="margin-top:4px;">88% completo</div></td>
+                  <td><span class="mat mat-A">A</span></td>
+                  <td><button class="btn btn-ghost btn-sm" onclick="showScreen('licitaciones')"><i class="ti ti-eye"></i> Ver</button></td>
+                </tr>
+                <tr>
+                  <td><div class="t-name">Catering Doña Elba EIRL</div><div class="t-meta mono">77.201.556-8 · La Higuera</div></td>
+                  <td><span class="ring-tag ring-1">Anillo 1</span></td>
+                  <td>Alimentación</td>
+                  <td style="width:150px;"><div class="bar"><span class="sea" data-w="74"></span></div><div class="t-meta" style="margin-top:4px;">74% completo</div></td>
+                  <td><span class="mat mat-B">B</span></td>
+                  <td><button class="btn btn-ghost btn-sm"><i class="ti ti-eye"></i> Ver</button></td>
+                </tr>
+                <tr>
+                  <td><div class="t-name">Maestranza Elqui SpA</div><div class="t-meta mono">76.443.902-1 · Vicuña</div></td>
+                  <td><span class="ring-tag ring-2">Anillo 2</span></td>
+                  <td>Metalmecánica</td>
+                  <td style="width:150px;"><div class="bar"><span class="warn" data-w="52"></span></div><div class="t-meta" style="margin-top:4px;">52% — brecha HSEC</div></td>
+                  <td><span class="mat mat-C">C</span></td>
+                  <td><button class="btn btn-ghost btn-sm"><i class="ti ti-route"></i> Plan</button></td>
+                </tr>
+                <tr>
+                  <td><div class="t-name">Servicios Áridos del Norte</div><div class="t-meta mono">78.115.667-4 · La Serena</div></td>
+                  <td><span class="ring-tag ring-3">Anillo 3</span></td>
+                  <td>Construcción</td>
+                  <td style="width:150px;"><div class="bar"><span class="warn" data-w="41"></span></div><div class="t-meta" style="margin-top:4px;">41% — brecha financiera</div></td>
+                  <td><span class="mat mat-D">D</span></td>
+                  <td><button class="btn btn-ghost btn-sm"><i class="ti ti-seeding"></i> Derivar</button></td>
+                </tr>
+                <tr>
+                  <td><div class="t-name">Ferretería Coquimbo Central</div><div class="t-meta mono">76.990.112-K · Coquimbo</div></td>
+                  <td><span class="ring-tag ring-3">Anillo 3</span></td>
+                  <td>Suministros</td>
+                  <td style="width:150px;"><div class="bar"><span class="sea" data-w="69"></span></div><div class="t-meta" style="margin-top:4px;">69% completo</div></td>
+                  <td><span class="mat mat-B">B</span></td>
+                  <td><button class="btn btn-ghost btn-sm"><i class="ti ti-eye"></i> Ver</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- matchmaking + entidades -->
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="card">
+            <div class="card-head"><i class="ti ti-arrows-join-2"></i> Matchmaking sistémico</div>
+            <p style="font-size:12px; color:var(--stone-600); margin-bottom:14px; line-height:1.5;">Integración de PyMEs locales con contratistas mayores para facilitar la asociatividad.</p>
+            <div style="display:flex; align-items:center; gap:12px; padding:12px; border:1px solid var(--stone-100); border-radius:10px; margin-bottom:10px;">
+              <span class="badge b-copper">PyME local</span>
+              <span style="font-weight:600; font-size:13px;">Transportes Punta Colorada</span>
+              <i class="ti ti-arrows-right-left" style="color:var(--stone-400); margin:0 4px;"></i>
+              <span style="font-weight:600; font-size:13px;">Servicios Mineros Tamaya</span>
+              <span class="badge b-ok" style="margin-left:auto;">Compatibilidad 94%</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; padding:12px; border:1px solid var(--stone-100); border-radius:10px;">
+              <span class="badge b-copper">PyME local</span>
+              <span style="font-weight:600; font-size:13px;">Maestranza Elqui</span>
+              <i class="ti ti-arrows-right-left" style="color:var(--stone-400); margin:0 4px;"></i>
+              <span style="font-weight:600; font-size:13px;">Constructora Andes</span>
+              <span class="badge b-warn" style="margin-left:auto;">Compatibilidad 61%</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><i class="ti ti-building-community"></i> Entidades de fomento con acceso</div>
+            <p style="font-size:12px; color:var(--stone-600); margin-bottom:14px; line-height:1.5;">Roles de usuario externo para facilitar la asociatividad y la intermediación.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div class="badge b-sea" style="justify-content:center; padding:10px;"><i class="ti ti-users-group"></i> SERCOOP</div>
+              <div class="badge b-sea" style="justify-content:center; padding:10px;"><i class="ti ti-building-bank"></i> CIDERE</div>
+              <div class="badge b-sea" style="justify-content:center; padding:10px;"><i class="ti ti-briefcase"></i> ASOINCO</div>
+              <div class="badge b-sea" style="justify-content:center; padding:10px;"><i class="ti ti-shopping-bag"></i> Cámara de Comercio</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== SCREEN: LICITACIONES ========== -->
+      <div id="screen-licitaciones" class="screen">
+        <div class="page-head head-row">
+          <div>
+            <div class="eyebrow">Transparencia · Cadena de suministro</div>
+            <div class="page-title">Portal de licitaciones</div>
+            <div class="page-sub">Difusión anticipada y postulación en línea con reglas de participación claras. La prioridad se define por anillo de proximidad y nivel de madurez.</div>
+          </div>
+          <button class="btn btn-primary"><i class="ti ti-plus"></i> Publicar licitación</button>
+        </div>
+
+        <div class="alert alert-info" style="margin-bottom:16px;">
+          <i class="ti ti-info-circle"></i>
+          <span>Las licitaciones se difunden con antelación para preparar a los proveedores locales. Solo pueden postular empresas con madurez <strong>A o B</strong>; las de nivel C deben completar antes su plan de habilitación.</span>
+        </div>
+
+        <!-- licitación 1 (abierta, postulable) -->
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+                <span class="mono" style="font-size:12px; color:var(--stone-600);">LIC-2026-018</span>
+                <span class="badge b-ok">Abierta</span>
+                <span class="ring-tag ring-1">Prioridad Anillo 1</span>
+              </div>
+              <div style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:600;">Servicio de transporte de personal — turnos 7×7</div>
+              <div class="t-meta" style="margin-top:6px;"><i class="ti ti-calendar" style="vertical-align:-2px;"></i> Cierre: 28 ago 2026 &nbsp;·&nbsp; <i class="ti ti-currency-dollar" style="vertical-align:-2px;"></i> Estimado: 3.200 UF &nbsp;·&nbsp; <i class="ti ti-users" style="vertical-align:-2px;"></i> 6 postulantes</div>
+            </div>
+            <button class="btn btn-primary" onclick="postular(this)"><i class="ti ti-send"></i> Postular</button>
+          </div>
+        </div>
+
+        <!-- licitación 2 -->
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+                <span class="mono" style="font-size:12px; color:var(--stone-600);">LIC-2026-021</span>
+                <span class="badge b-ok">Abierta</span>
+                <span class="ring-tag ring-2">Prioridad Anillo 2</span>
+              </div>
+              <div style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:600;">Mantención de maquinaria y maestranza en faena</div>
+              <div class="t-meta" style="margin-top:6px;"><i class="ti ti-calendar" style="vertical-align:-2px;"></i> Cierre: 5 sep 2026 &nbsp;·&nbsp; <i class="ti ti-currency-dollar" style="vertical-align:-2px;"></i> Estimado: 5.400 UF &nbsp;·&nbsp; <i class="ti ti-users" style="vertical-align:-2px;"></i> 3 postulantes</div>
+            </div>
+            <button class="btn btn-primary" onclick="postular(this)"><i class="ti ti-send"></i> Postular</button>
+          </div>
+        </div>
+
+        <!-- licitación 3 (próxima) -->
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+                <span class="mono" style="font-size:12px; color:var(--stone-600);">LIC-2026-024</span>
+                <span class="badge b-warn">Difusión anticipada</span>
+                <span class="ring-tag ring-1">Prioridad Anillo 1</span>
+              </div>
+              <div style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:600;">Alimentación y casino de faena</div>
+              <div class="t-meta" style="margin-top:6px;"><i class="ti ti-calendar" style="vertical-align:-2px;"></i> Apertura: 12 sep 2026 &nbsp;·&nbsp; <i class="ti ti-currency-dollar" style="vertical-align:-2px;"></i> Estimado: 2.800 UF</div>
+            </div>
+            <button class="btn btn-ghost" disabled><i class="ti ti-clock"></i> Aún no abre</button>
+          </div>
+        </div>
+
+        <!-- licitación 4 (adjudicada) -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+                <span class="mono" style="font-size:12px; color:var(--stone-600);">LIC-2026-009</span>
+                <span class="badge b-stone">Adjudicada</span>
+                <span class="ring-tag ring-1">Anillo 1</span>
+              </div>
+              <div style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:600;">Suministro de áridos y materiales</div>
+              <div class="t-meta" style="margin-top:6px;"><i class="ti ti-award" style="vertical-align:-2px;"></i> Adjudicada a: Servicios Áridos del Norte &nbsp;·&nbsp; <i class="ti ti-currency-dollar" style="vertical-align:-2px;"></i> 4.100 UF</div>
+            </div>
+            <button class="btn btn-ghost btn-sm"><i class="ti ti-file-text"></i> Acta</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== SCREEN: EMPLEABILIDAD ========== -->
+      <div id="screen-empleabilidad" class="screen">
+        <div class="page-head head-row">
+          <div>
+            <div class="eyebrow">Gestión de talento · Formación</div>
+            <div class="page-title">Empleabilidad local</div>
+            <div class="page-sub">Levantamiento socio-territorial desde los 14 años para anticipar la oferta laboral y diseñar programas de formación con años de antelación.</div>
+          </div>
+          <button class="btn btn-dark"><i class="ti ti-user-plus"></i> Registrar persona</button>
+        </div>
+
+        <!-- KPIs formación -->
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="kpi">
+            <div class="kpi-top"><div class="kpi-ico copper"><i class="ti ti-clipboard-list"></i></div><span class="badge b-stone" style="font-size:10px;">meta 600</span></div>
+            <div class="kpi-val mono">438</div>
+            <div class="kpi-label">Talleres pre-ocupacionales de apresto minero</div>
+            <div class="bar" style="margin-top:10px;"><span data-w="73"></span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><div class="kpi-ico sea"><i class="ti ti-certificate"></i></div><span class="badge b-stone" style="font-size:10px;">meta 250</span></div>
+            <div class="kpi-val mono">161</div>
+            <div class="kpi-label">Certificaciones en oficios críticos</div>
+            <div class="bar" style="margin-top:10px;"><span class="sea" data-w="64"></span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><div class="kpi-ico blue"><i class="ti ti-shield-check"></i></div><span class="badge b-stone" style="font-size:10px;">meta 20</span></div>
+            <div class="kpi-val mono">14</div>
+            <div class="kpi-label">Mujeres monitoras de seguridad minera</div>
+            <div class="bar" style="margin-top:10px;"><span class="warn" data-w="70"></span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><div class="kpi-ico ok"><i class="ti ti-map-2"></i></div></div>
+            <div class="kpi-val mono">3.612</div>
+            <div class="kpi-label">Personas en catastro socio-territorial (14+)</div>
+            <div class="hint">La Higuera y comunas de Elqui.</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- bolsa de trabajo -->
+          <div class="card">
+            <div class="card-head"><i class="ti ti-briefcase"></i> Bolsa de trabajo unificada
+              <span class="badge b-copper right">Compañía + Contratistas</span>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Cargo</th><th>Empresa</th><th>Anillo</th><th>Estado</th></tr></thead>
+                <tbody>
+                  <tr><td><div class="t-name">Operador/a de equipo minero</div><div class="t-meta">Jornada 7×7</div></td><td>Cía. Dominga</td><td><span class="ring-tag ring-1">A1</span></td><td><span class="badge b-ok">12 vacantes</span></td></tr>
+                  <tr><td><div class="t-name">Soldador/a calificado/a</div><div class="t-meta">Turno diurno</div></td><td>Maestranza Elqui</td><td><span class="ring-tag ring-2">A2</span></td><td><span class="badge b-ok">5 vacantes</span></td></tr>
+                  <tr><td><div class="t-name">Prevencionista de riesgos</div><div class="t-meta">Terreno</div></td><td>S. M. Tamaya</td><td><span class="ring-tag ring-3">A3</span></td><td><span class="badge b-warn">2 vacantes</span></td></tr>
+                  <tr><td><div class="t-name">Conductor/a clase A</div><div class="t-meta">Transporte personal</div></td><td>T. Punta Colorada</td><td><span class="ring-tag ring-1">A1</span></td><td><span class="badge b-ok">8 vacantes</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- focos inclusivos -->
+          <div>
+            <div class="card" style="margin-bottom:16px;">
+              <div class="card-head"><i class="ti ti-user-star"></i> Programa juvenil — primer empleo</div>
+              <p style="font-size:12px; color:var(--stone-600); margin-bottom:12px; line-height:1.5;">Seguimiento de inserción de jóvenes del catastro en su primer empleo formal.</p>
+              <div style="display:flex; gap:16px;">
+                <div><div class="kpi-val mono" style="font-size:24px;">87</div><div class="t-meta">insertados 2026</div></div>
+                <div><div class="kpi-val mono" style="font-size:24px;">142</div><div class="t-meta">en formación</div></div>
+                <div><div class="kpi-val mono" style="font-size:24px;">64%</div><div class="t-meta">retención a 6 meses</div></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><i class="ti ti-gender-female"></i> Programa femenino</div>
+              <div style="margin-bottom:12px;">
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span>Monitoras de seguridad minera</span><span class="mono" style="font-weight:600;">14 / 20</span></div>
+                <div class="bar"><span class="warn" data-w="70"></span></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span>Mujeres capacitadas en oficios críticos</span><span class="mono" style="font-weight:600;">58</span></div>
+                <div class="bar"><span class="sea" data-w="46"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- certificaciones detalle -->
+        <div class="card" style="margin-top:16px;">
+          <div class="card-head"><i class="ti ti-award"></i> Certificaciones en oficios críticos</div>
+          <div class="grid-4">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span>Soldadura</span><span class="mono">52</span></div>
+              <div class="bar"><span data-w="80"></span></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span>Operación minera</span><span class="mono">61</span></div>
+              <div class="bar"><span class="sea" data-w="88"></span></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span>Prevención de riesgos</span><span class="mono">28</span></div>
+              <div class="bar"><span class="warn" data-w="55"></span></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span>Conducción clase A</span><span class="mono">20</span></div>
+              <div class="bar"><span class="warn" data-w="48"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ---------- navegación ---------- */
+  function enter(screen) {
+    document.getElementById('screen-login').classList.remove('active');
+    document.getElementById('app').style.display = 'flex';
+    showScreen(screen);
+  }
+
+  function showScreen(name) {
+    if (name === 'login') {
+      document.getElementById('app').style.display = 'none';
+      document.getElementById('screen-login').classList.add('active');
+      window.scrollTo(0,0);
+      return;
+    }
+    document.querySelectorAll('.main .screen').forEach(s => s.classList.remove('active'));
+    const scr = document.getElementById('screen-' + name);
+    if (scr) scr.classList.add('active');
+
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const nav = document.getElementById('nav-' + name);
+    if (nav) nav.classList.add('active');
+
+    document.getElementById('sidebar').classList.remove('open');
+    window.scrollTo(0,0);
+    animateBars();
+    if (name === 'dashboard') animateRings();
+  }
+
+  function toggleMenu() { document.getElementById('sidebar').classList.toggle('open'); }
+
+  /* ---------- login role ---------- */
+  const roleMap = {
+    'Administrador': ['AD','Administración','Equipo territorial'],
+    'Proveedor / MiPyme': ['PM','MiPyme local','Proveedor'],
+    'Talento local': ['TL','Talento local','Postulante'],
+    'Entidad de fomento': ['EF','CIDERE','Entidad de fomento']
+  };
+  function selectRole(el) {
+    document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    const key = el.textContent.trim();
+    const r = roleMap[key];
+    if (r) {
+      document.getElementById('sb-av').textContent = r[0];
+      document.getElementById('sb-name').textContent = r[1];
+      document.getElementById('sb-role').textContent = r[2];
+    }
+  }
+
+  /* ---------- anillos ---------- */
+  const ringData = { ring1: {r:26, pct:34}, ring2: {r:46, pct:29}, ring3: {r:66, pct:21}, ring4: {r:86, pct:16} };
+  function animateRings() {
+    for (const id in ringData) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const { r, pct } = ringData[id];
+      const c = 2 * Math.PI * r;
+      el.style.strokeDasharray = c;
+      el.style.strokeDashoffset = c;           // reset
+      // force reflow then set target
+      void el.getBoundingClientRect();
+      requestAnimationFrame(() => {
+        el.style.strokeDashoffset = c * (1 - pct/100);
+      });
+    }
+  }
+
+  /* ---------- barras ---------- */
+  function animateBars() {
+    document.querySelectorAll('.screen.active .bar > span').forEach(s => {
+      const w = s.getAttribute('data-w');
+      if (w !== null) { s.style.width = '0%'; requestAnimationFrame(() => s.style.width = w + '%'); }
+    });
+  }
+
+  /* ---------- puerta de control (gate) ---------- */
+  function updateIndicator() {
+    const gate = document.getElementById('gate');
+    const status = document.getElementById('gate-status');
+    const chk = document.getElementById('chk-pending');
+    const btn = document.getElementById('gate-btn');
+
+    chk.classList.add('done');
+    chk.querySelector('.box').innerHTML = '<i class="ti ti-check"></i>';
+    chk.querySelector('.val').textContent = '63%';
+
+    gate.classList.remove('locked');
+    gate.classList.add('open');
+    status.innerHTML = '<i class="ti ti-lock-open gate-lock-ico"></i> Hito de pago habilitado — 3 de 3 indicadores';
+
+    btn.innerHTML = '<i class="ti ti-check"></i> Validar hito de pago (1.240 UF)';
+    btn.classList.remove('btn-primary');
+    btn.classList.add('btn-dark');
+    btn.onclick = function() {
+      btn.innerHTML = '<i class="ti ti-circle-check"></i> Hito validado';
+      btn.disabled = true;
+    };
+  }
+
+  /* ---------- postular licitación ---------- */
+  function postular(btn) {
+    btn.innerHTML = '<i class="ti ti-check"></i> Postulación enviada';
+    btn.classList.remove('btn-primary');
+    btn.classList.add('btn-ghost');
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
